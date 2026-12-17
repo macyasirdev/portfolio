@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac Yasir — Staff Platform &amp; Site Reliability Engineer</title>
+<meta name="description" content="Mac Yasir, Staff Platform & Site Reliability Engineer in Mason, OH. Kubernetes, GPU infrastructure, GitOps and HIPAA platforms: 1.2B requests/day at 99.995% uptime, 250+ NVIDIA A100/H100 GPU nodes, $420K GPU spend cut per year.">
+<meta property="og:title" content="Mac Yasir — Staff Platform & Site Reliability Engineer">
+<meta property="og:description" content="Kubernetes · GPU Infrastructure · GitOps · HIPAA — multi-region EKS/GKE fleets, GPU-backed inference, SLO-based reliability.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#070b16">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234f46e5'/%3E%3Cpath d='M16 5l9 5.2v10.6L16 26l-9-5.2V10.2z' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3Ccircle cx='16' cy='15.5' r='3' fill='%2322dd4bf'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"></noscript>
+<script>try{var t=localStorage.getItem('my-theme');if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{--bg:#070b16;--bg2:#0b1224;--card:#0e1730;--card2:#111d3d;--line:#1e2c52;--txt:#e8eefc;--mut:#9db0d6;--ind:#6366f1;--cyan:#22d3ee;--teal:#2dd4bf;--amber:#fbbf24;--glow:rgba(99,102,241,.45);--chip:#131f42;--hdr:rgba(7,11,22,.82)}
+html[data-theme=light]{--bg:#f4f7fd;--bg2:#e9effc;--card:#ffffff;--card2:#eef3ff;--line:#cfdbf5;--txt:#101a33;--mut:#4a5c84;--chip:#e6edfd;--hdr:rgba(244,247,253,.86);--glow:rgba(79,70,229,.25)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:hidden;transition:background .3s,color .3s}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(720px 420px at 85% -5%,rgba(99,102,241,.22),transparent 60%),radial-gradient(640px 400px at -10% 30%,rgba(34,211,238,.13),transparent 60%),radial-gradient(560px 380px at 110% 75%,rgba(45,212,191,.10),transparent 60%)}
+h1,h2,h3,.disp{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.15}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+a{color:var(--cyan)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+header{position:sticky;top:0;z-index:50;background:var(--hdr);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:26px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-family:"Space Grotesk",system-ui,sans-serif;font-size:1.05rem;color:var(--txt);text-decoration:none}
+.logo svg{flex:none}
+.nav nav{display:flex;gap:20px;margin-left:auto}
+.nav nav a{color:var(--mut);text-decoration:none;font-size:.92rem;font-weight:600}
+.nav nav a:hover{color:var(--cyan)}
+#themeBtn{margin-left:6px;background:var(--chip);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600;font-size:.85rem}
+#themeBtn:hover{border-color:var(--cyan)}
+section{padding:84px 0 20px}
+.kicker{font-family:"JetBrains Mono",monospace;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin:8px 0 12px}
+.lede{color:var(--mut);max-width:760px}
+.hero{padding:70px 0 10px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:6px 14px;font-size:.82rem;color:var(--mut);font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.hero h1{font-size:clamp(2.6rem,6vw,4.3rem);margin:18px 0 6px;background:linear-gradient(92deg,var(--txt) 20%,var(--cyan) 62%,var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .title{font-size:clamp(1.15rem,2.4vw,1.5rem);font-weight:600;color:var(--mut)}
+.hero .tag{margin-top:14px;font-family:"JetBrains Mono",monospace;color:var(--cyan);font-size:.95rem}
+.hero p.sum{margin-top:16px;color:var(--mut);max-width:560px}
+.cta{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 26px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid var(--line);color:var(--txt);background:var(--card);transition:transform .18s,box-shadow .18s}
+.btn.primary{background:linear-gradient(92deg,#4f46e5,#0891b2);color:#fff;border:none;box-shadow:0 8px 28px var(--glow)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px var(--glow)}
+.stage{position:relative}
+.panel{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.panel .phead{display:flex;justify-content:space-between;align-items:center;font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--mut);margin-bottom:10px}
+.phead b{color:var(--teal)}
+#pipe{width:100%;height:300px;display:block}
+.term{margin-top:14px;background:#05080f;border:1px solid #1b2a4d;border-radius:14px;padding:14px 16px;font-family:"JetBrains Mono",monospace;font-size:.8rem;color:#a5f3d0;min-height:118px;white-space:pre-wrap;word-break:break-word}
+html[data-theme=light] .term{background:#0b1224}
+.term .dim{color:#64748b}.term .cy{color:#22d3ee}.term .am{color:#fbbf24}
+.chip-float{position:absolute;background:var(--chip);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:6px 13px;font-size:.78rem;font-weight:700;font-family:"JetBrains Mono",monospace;box-shadow:0 10px 26px rgba(0,0,0,.3);animation:floaty 5s ease-in-out infinite;z-index:2}
+@keyframes floaty{50%{transform:translateY(-10px)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:56px 0 6px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 18px;text-align:center;transition:transform .2s,border-color .2s}
+.stat:hover{transform:translateY(-4px);border-color:var(--cyan)}
+.stat .num{font-family:"Space Grotesk",system-ui,sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;background:linear-gradient(92deg,var(--cyan),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .lbl{color:var(--mut);font-size:.85rem;margin-top:4px}
+.ticker{overflow:hidden;border-block:1px solid var(--line);margin-top:54px;padding:14px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ticker .track{display:flex;gap:14px;width:max-content;animation:tick 34s linear infinite}
+.ticker:hover .track{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+.ticker span{font-family:"JetBrains Mono",monospace;font-size:.85rem;color:var(--mut);border:1px solid var(--line);background:var(--chip);padding:6px 14px;border-radius:999px;white-space:nowrap}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 20px}
+.tab,.fbtn{background:var(--card);color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:10px 20px;font-weight:700;cursor:pointer;font-size:.92rem;transition:all .18s}
+.tab:hover,.fbtn:hover{color:var(--txt);border-color:var(--cyan)}
+.tab.on,.fbtn.on{background:linear-gradient(92deg,#4f46e5,#0891b2);color:#fff;border-color:transparent}
+.blueprint{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:start}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:0}
+.node{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 14px;cursor:pointer;text-align:left;color:var(--txt);transition:all .18s;position:relative}
+.node:hover{border-color:var(--cyan);transform:translateY(-3px);box-shadow:0 14px 34px var(--glow)}
+.node.on{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal),0 14px 34px var(--glow)}
+.node .ic{font-size:1.35rem}
+.node h3{font-size:.98rem;margin:8px 0 4px}
+.node p{font-size:.8rem;color:var(--mut)}
+.arrow{align-self:center;color:var(--cyan);font-weight:700;padding:0 6px}
+.detail{background:linear-gradient(165deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:24px;position:sticky;top:84px}
+.detail h3{font-size:1.15rem;margin-bottom:8px}
+.detail p{color:var(--mut);font-size:.94rem}
+.detail ul{margin:12px 0 0 18px;color:var(--mut);font-size:.92rem}
+.detail li{margin:5px 0}
+.detail .metric{margin-top:16px;font-family:"JetBrains Mono",monospace;color:var(--teal);font-size:.88rem;border-top:1px dashed var(--line);padding-top:12px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+.roles{display:grid;gap:18px}
+.role{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;transition:transform .2s,border-color .2s,box-shadow .2s;transform-style:preserve-3d}
+.role:hover{border-color:var(--ind);box-shadow:0 18px 44px var(--glow)}
+.role .top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.role h3{font-size:1.18rem}
+.role .co{color:var(--cyan);font-weight:700}
+.role .when{font-family:"JetBrains Mono",monospace;font-size:.82rem;color:var(--mut);white-space:nowrap}
+.role ul{margin:14px 0 0 19px;color:var(--mut)}
+.role li{margin:6px 0}
+.role li b{color:var(--txt)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.tags span{font-size:.74rem;font-family:"JetBrains Mono",monospace;border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:4px 11px;color:var(--mut)}
+.search{width:100%;max-width:460px;margin:24px 0;padding:14px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:1rem}
+.search:focus{outline:2px solid var(--cyan);outline-offset:2px}
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:18px}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.skill:hover{transform:translateY(-4px);border-color:var(--teal);box-shadow:0 16px 40px var(--glow)}
+.skill h3{font-size:1.02rem;margin-bottom:14px}
+.skill h3 .ic{margin-right:8px}
+.schip{display:inline-block;margin:0 6px 8px 0;font-size:.8rem;font-weight:600;border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:5px 12px}
+.schip.hit{border-color:var(--amber);color:var(--amber)}
+.none{color:var(--mut);display:none;padding:10px 0}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:18px;margin-top:26px}
+.cert{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center;transition:transform .2s,border-color .2s}
+.cert:hover{transform:translateY(-4px);border-color:var(--amber)}
+.cert .medal{font-size:2rem}
+.cert h3{font-size:1rem;margin:10px 0 4px}
+.cert p{color:var(--mut);font-size:.86rem}
+.contact{display:grid;grid-template-columns:.85fr 1.15fr;gap:22px;margin-top:26px;align-items:start}
+.ccard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.ccard .k{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:var(--mut);font-weight:700}
+.ccard .v{font-weight:700;word-break:break-all}
+.copy{background:var(--chip);border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:8px 14px;cursor:pointer;font-weight:700;flex:none}
+.copy:hover{border-color:var(--cyan)}
+form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:grid;gap:14px}
+form label{font-size:.85rem;font-weight:700;color:var(--mut)}
+form input,form select,form textarea{width:100%;margin-top:6px;padding:13px 15px;border-radius:11px;border:1px solid var(--line);background:var(--bg2);color:var(--txt);font:inherit}
+form input:focus,form select:focus,form textarea:focus{outline:2px solid var(--cyan);outline-offset:1px}
+footer{margin-top:90px;border-top:1px solid var(--line);padding:34px 0 44px;color:var(--mut);font-size:.9rem;text-align:center}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.blueprint,.contact{grid-template-columns:1fr}.detail{position:static}.stats{grid-template-columns:repeat(2,1fr)}.nav nav{display:none}.arrow{transform:rotate(90deg);padding:4px 0;margin:0 auto}.flow{flex-direction:column}.node{flex:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#top" aria-label="Mac Yasir home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#4f46e5"/><path d="M16 5l9 5.2v10.6L16 26l-9-5.2V10.2z" fill="none" stroke="#22d3ee" stroke-width="2"/><circle cx="16" cy="15.5" r="3" fill="#2dd4bf"/></svg>Mac Yasir</a>
+<nav aria-label="Sections"><a href="#showcase">Showcase</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a></nav>
+<button id="themeBtn" type="button" aria-label="Toggle dark and light mode">☀️ Light</button>
+</div></header>
+
+<main id="top" class="wrap">
+<div class="hero">
+<div>
+<span class="badge"><span class="dot"></span> Mason, OH · 12+ years platform &amp; reliability engineering</span>
+<h1>Mac Yasir</h1>
+<div class="title">Staff Platform &amp; Site Reliability Engineer</div>
+<div class="tag">Kubernetes · GPU Infrastructure · GitOps · HIPAA</div>
+<p class="sum">I run multi-region EKS/GKE fleets and GPU-backed inference platforms — queue-depth autoscaling with KEDA and Karpenter, SLO-based alerting, Istio mTLS, Vault, and Terraform/GitOps across AWS, Azure and GCP. I mentor engineers, write RFCs and DR playbooks, and run chaos game days.</p>
+<div class="cta"><a class="btn primary" href="#showcase">Explore the platform ↓</a><a class="btn" href="#contact">Get in touch</a></div>
+</div>
+<div class="stage" aria-label="Live GPU inference pipeline visualization">
+<span class="chip-float" style="top:-16px;left:6%">☸️ Kubernetes</span>
+<span class="chip-float" style="top:34%;right:-8px;animation-delay:1.2s">⚡ Karpenter</span>
+<span class="chip-float" style="bottom:38%;left:-12px;animation-delay:2s">🎛️ KEDA</span>
+<span class="chip-float" style="bottom:-14px;right:10%;animation-delay:.6s">🖥️ NVIDIA A100/H100</span>
+<div class="panel">
+<div class="phead"><span>gpu-inference · live topology</span><b>● 99.995% uptime</b></div>
+<canvas id="pipe" width="640" height="300" role="img" aria-label="Animated diagram: ingress through Istio mesh and KEDA queue into a Karpenter GPU node pool running Ray inference"></canvas>
+<div class="term" id="term" aria-label="Telemetry readout"></div>
+</div>
+</div>
+</div>
+
+<div class="stats" id="stats">
+<div class="stat"><div class="num" data-count="1.2" data-dec="1" data-suffix="B">0</div><div class="lbl">requests / day at 99.995% uptime</div></div>
+<div class="stat"><div class="num" data-count="250" data-suffix="+">0</div><div class="lbl">NVIDIA A100/H100 GPU nodes</div></div>
+<div class="stat"><div class="num" data-prefix="$" data-count="420" data-suffix="K">0</div><div class="lbl">GPU spend cut per year</div></div>
+<div class="stat"><div class="num" data-count="65" data-suffix="%">0</div><div class="lbl">lower MTTR — 42 → 14.7 min</div></div>
+<div class="stat"><div class="num" data-count="14">0</div><div class="lbl">clusters, multi-region EKS/GKE</div></div>
+<div class="stat"><div class="num" data-prefix="−" data-count="38" data-suffix="%">0</div><div class="lbl">inference p95 latency</div></div>
+<div class="stat"><div class="num" data-count="89" data-suffix="%">0</div><div class="lbl">GPU memory utilization (from 58%)</div></div>
+<div class="stat"><div class="num" data-count="40" data-suffix="+">0</div><div class="lbl">daily deployments, &lt;0.5% change failure</div></div>
+</div>
+</main>
+<div class="ticker" aria-hidden="true"><div class="track" id="ticker"></div></div>
+
+<div class="wrap">
+<section id="showcase" class="reveal">
+<div class="kicker">// interactive showcase</div>
+<h2>Architecture blueprints</h2>
+<p class="lede">Three platforms, three employers. Pick a blueprint, then click any stage to open its technical details.</p>
+<div class="tabs" role="tablist" aria-label="Employer blueprints">
+<button class="tab on" data-bp="nexus" role="tab" aria-selected="true">NexusAI — GPU Inference</button>
+<button class="tab" data-bp="aether" role="tab" aria-selected="false">Aether Health — HIPAA Platform</button>
+<button class="tab" data-bp="vanguard" role="tab" aria-selected="false">Vanguard — Enterprise Systems</button>
+</div>
+<div class="blueprint">
+<div class="flow" id="flow" aria-label="Pipeline stages"></div>
+<aside class="detail" id="detail" aria-live="polite"></aside>
+</div>
+</section>
+
+<section id="experience" class="reveal">
+<div class="kicker">// experience</div>
+<h2>Where the numbers came from</h2>
+<p class="lede">Filter by focus — every bullet below is a result from the resume, nothing added.</p>
+<div class="filters" role="group" aria-label="Filter experience by focus">
+<button class="fbtn on" data-f="all">All</button>
+<button class="fbtn" data-f="gpu">GPU &amp; AI Infra</button>
+<button class="fbtn" data-f="k8s">Kubernetes Platform</button>
+<button class="fbtn" data-f="sre">SRE &amp; Reliability</button>
+<button class="fbtn" data-f="hipaa">HIPAA &amp; Security</button>
+</div>
+<div class="roles" id="roles">
+<article class="role" data-focus="gpu k8s sre">
+<div class="top"><div><h3>Staff Cloud Platform Engineer</h3><div class="co">NexusAI Systems · Mason, OH</div></div><div class="when">Jan 2022 – Present</div></div>
+<ul>
+<li>Run <b>14 clusters</b> across multi-region <b>EKS/GKE</b> fleets serving <b>1.2B requests/day at 99.995% uptime</b>.</li>
+<li>Operate <b>250+ NVIDIA A100/H100 GPU nodes</b> for GPU-backed inference; spot/on-demand capacity planning cut GPU spend by <b>$420K/year</b>.</li>
+<li>Queue-depth autoscaling with <b>KEDA + Karpenter</b> lifted GPU memory utilization <b>58% → 89%</b> and cut inference <b>p95 by 38%</b>.</li>
+<li><b>Ray on Kubernetes</b> and LLMOps pipeline scaling with inference autoscaling.</li>
+<li>SLO-based alerting and error budgets cut <b>MTTR 65%</b> (42 → 14.7 min) and alert fatigue by <b>45%</b>.</li>
+<li>GitOps delivery (Argo CD, Terraform) sustains <b>40+ daily deployments</b> with change failure rate <b>&lt;0.5%</b> and <b>60%</b> deployment lead-time improvement.</li>
+<li>Mentoring, RFCs, DR playbooks and chaos game days for the platform org.</li>
+</ul>
+<div class="tags"><span>EKS</span><span>GKE</span><span>Karpenter</span><span>KEDA</span><span>Ray</span><span>Argo CD</span><span>Terraform</span></div>
+</article>
+
+<article class="role" data-focus="k8s sre hipaa">
+<div class="top"><div><h3>Senior Infrastructure &amp; Reliability Engineer</h3><div class="co">NexusAI Systems · Mason, OH</div></div><div class="when">Jan 2020 – Dec 2021</div></div>
+<ul>
+<li>Built the multi-region Kubernetes platform foundations — <b>Istio mTLS</b>, network policies and multi-tenant isolation.</li>
+<li><b>HashiCorp Vault</b> secrets management and IAM hardening across AWS/Azure/GCP.</li>
+<li>Terraform/GitOps infrastructure as code with immutable infrastructure and automated rollbacks.</li>
+<li>Observability with <b>Datadog, Prometheus, Grafana, OpenTelemetry</b> and PagerDuty; SLI/SLO practice and postmortems.</li>
+</ul>
+<div class="tags"><span>Istio</span><span>Vault</span><span>Terraform</span><span>GitOps</span><span>OpenTelemetry</span></div>
+</article>
+
+<article class="role" data-focus="hipaa sre k8s">
+<div class="top"><div><h3>Lead Site Reliability &amp; DevOps Engineer</h3><div class="co">Aether Health · Columbus, OH</div></div><div class="when">Feb 2017 – Dec 2019</div></div>
+<ul>
+<li>Led reliability for <b>HIPAA multi-tenant platforms</b> — tenant isolation, mTLS and secrets management as first-class design constraints.</li>
+<li>Environment provisioning cut from <b>3 days to under 20 minutes</b> with automated IaC pipelines.</li>
+<li><b>PostgreSQL</b> multi-AZ synchronous replication: automated failover <b>under 30s</b> with <b>RPO ≈ 0</b>, plus backup validation.</li>
+<li>Incident response, error budgets and chaos engineering for healthcare telemetry workloads.</li>
+</ul>
+<div class="tags"><span>HIPAA</span><span>PostgreSQL</span><span>Kafka</span><span>Ansible</span><span>PagerDuty</span></div>
+</article>
+
+<article class="role" data-focus="k8s sre">
+<div class="top"><div><h3>Cloud Infrastructure Engineer</h3><div class="co">Aether Health · Columbus, OH</div></div><div class="when">Mar 2015 – Jan 2017</div></div>
+<ul>
+<li>Cloud infrastructure on AWS — <b>EKS, ECS, EC2, IAM, VPC, S3, RDS</b> — with Docker and Helm-based delivery.</li>
+<li>Data and streaming foundations: <b>Apache Kafka</b> and <b>Apache Spark</b> pipelines.</li>
+<li>CI/CD with GitHub Actions and GitLab CI; zero-downtime cluster upgrades.</li>
+</ul>
+<div class="tags"><span>AWS</span><span>Docker</span><span>Helm</span><span>Kafka</span><span>Spark</span></div>
+</article>
+
+<article class="role" data-focus="sre">
+<div class="top"><div><h3>Systems &amp; Infrastructure Engineer</h3><div class="co">Vanguard Enterprise Solutions · Cincinnati, OH</div></div><div class="when">Jun 2013 – Jan 2015</div></div>
+<ul>
+<li>Enterprise systems engineering: <b>Linux administration and kernel tuning</b>, <b>VMware ESXi</b> virtualization.</li>
+<li><b>SAN/NAS</b> storage and <b>TCP/IP networking</b> for production infrastructure.</li>
+<li>Automation with <b>Python, Go and Bash</b> — the scripting roots of everything since.</li>
+</ul>
+<div class="tags"><span>Linux</span><span>VMware ESXi</span><span>SAN/NAS</span><span>Python</span><span>Go</span><span>Bash</span></div>
+</article>
+</div>
+</section>
+
+<section id="skills" class="reveal">
+<div class="kicker">// capability matrix</div>
+<h2>Skills, searchable</h2>
+<p class="lede">Eight domains straight from the resume. Type to filter — try “gpu”, “vault” or “kafka”.</p>
+<input class="search" id="skillSearch" type="search" placeholder="🔍 Search the stack…" aria-label="Search skills">
+<div class="skills" id="skillGrid"></div>
+<p class="none" id="skillNone">No match in the resume stack — try another term.</p>
+</section>
+
+<section id="certifications" class="reveal">
+<div class="kicker">// credentials</div>
+<h2>Certifications &amp; education</h2>
+<div class="certs">
+<div class="cert"><div class="medal">☁️</div><h3>AWS Certified Solutions Architect – Professional</h3><p>Amazon Web Services</p></div>
+<div class="cert"><div class="medal">☸️</div><h3>Certified Kubernetes Administrator (CKA)</h3><p>Cloud Native Computing Foundation</p></div>
+<div class="cert"><div class="medal">🛡️</div><h3>Certified Kubernetes Security Specialist (CKS)</h3><p>Cloud Native Computing Foundation</p></div>
+<div class="cert"><div class="medal">🏗️</div><h3>HashiCorp Certified: Terraform Associate</h3><p>HashiCorp</p></div>
+<div class="cert"><div class="medal">🎓</div><h3>B.S. in Computer Science</h3><p>Education</p></div>
+</div>
+</section>
+
+<section id="contact" class="reveal">
+<div class="kicker">// contact</div>
+<h2>Let’s talk platforms</h2>
+<p class="lede">GPU fleets, Kubernetes platforms, reliability programs — the form composes an email straight to my inbox.</p>
+<div class="contact">
+<div>
+<div class="ccard"><div><div class="k">Email</div><div class="v">mac.yasir.dev@gmail.com</div></div><button class="copy" data-copy="mac.yasir.dev@gmail.com">Copy</button></div>
+<div class="ccard"><div><div class="k">Phone</div><div class="v">+1 (551) 236-4514</div></div><button class="copy" data-copy="+1 (551) 236-4514">Copy</button></div>
+<div class="ccard"><div><div class="k">Location</div><div class="v">Mason, OH</div></div><button class="copy" data-copy="Mason, OH">Copy</button></div>
+<div class="ccard"><div><div class="k">Focus</div><div class="v">Kubernetes · GPU Infra · GitOps · HIPAA</div></div></div>
+</div>
+<form id="contactForm" aria-label="Contact form">
+<div><label for="cf-name">Your name</label><input id="cf-name" required autocomplete="name" placeholder="Jane Doe"></div>
+<div><label for="cf-email">Your email</label><input id="cf-email" type="email" required autocomplete="email" placeholder="jane@company.com"></div>
+<div><label for="cf-scope">Scope</label><select id="cf-scope"><option>GPU / AI infrastructure</option><option>Kubernetes platform engineering</option><option>SRE &amp; reliability</option><option>HIPAA platform</option><option>Other</option></select></div>
+<div><label for="cf-msg">Message</label><textarea id="cf-msg" rows="5" required placeholder="Tell me about the platform, the scale, and the problem…"></textarea></div>
+<button class="btn primary" type="submit">✉️ Compose email to Mac</button>
+</form>
+</div>
+</section>
+</div>
+<footer><div class="wrap">Mac Yasir · Staff Platform &amp; Site Reliability Engineer · Mason, OH<br><span class="mono">1.2B req/day · 99.995% uptime · 250+ GPU nodes · MTTR −65%</span></div></footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* theme */
+var tb=$('#themeBtn');
+function syncTheme(){tb.textContent=document.documentElement.dataset.theme==='dark'?'☀️ Light':'🌙 Dark'}
+syncTheme();
+tb.addEventListener('click',function(){var t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('my-theme',t)}catch(e){}syncTheme()});
+/* ticker */
+var stack=['Kubernetes','EKS','GKE','AKS','Karpenter','KEDA','Istio','Argo CD','Terraform','Terragrunt','Helm','vcluster','NVIDIA GPU Operator','Ray','Datadog','Prometheus','Grafana','OpenTelemetry','HashiCorp Vault','PostgreSQL','Kafka','Spark','Python','Go','Bash','GitOps','HIPAA'];
+var track=$('#ticker'),html=stack.map(function(s){return '<span>'+s+'</span>'}).join('');
+track.innerHTML=html+html;
+/* skills */
+var SKILLS=[
+['☁️','Cloud',['AWS','EKS','ECS','EC2','IAM','VPC','S3','RDS','Karpenter','Microsoft Azure','AKS','Azure Databricks','GCP','GKE']],
+['☸️','Kubernetes',['EKS','AKS','GKE','Docker','Helm','Istio','KEDA','vcluster','NVIDIA GPU Operator','multi-tenancy','zero-downtime cluster upgrades']],
+['🏗️','IaC & CI/CD',['Terraform','Terragrunt','Ansible','Argo CD','GitOps','GitHub Actions','GitLab CI','immutable infrastructure','automated rollbacks']],
+['📈','Observability & SRE',['Datadog','Prometheus','Grafana','OpenTelemetry','PagerDuty','SLI/SLO','error budgets','incident response','postmortems','Chaos Engineering']],
+['🛡️','Security & Compliance',['HIPAA','mTLS','HashiCorp Vault','IAM','secrets management','network policies','multi-tenant isolation']],
+['🧠','AI/ML Infrastructure',['GPU fleet operations','spot/on-demand capacity planning','Ray on Kubernetes','LLMOps pipeline scaling','inference autoscaling']],
+['🗄️','Data & Streaming',['PostgreSQL','multi-AZ','synchronous replication','Apache Kafka','Apache Spark','automated failover','backup validation']],
+['🐧','Languages & Systems',['Python','Go','Bash','Linux administration','kernel tuning','VMware ESXi','SAN/NAS','TCP/IP networking']]];
+var grid=$('#skillGrid');
+grid.innerHTML=SKILLS.map(function(d){return '<div class="skill"><h3><span class="ic">'+d[0]+'</span>'+d[1]+'</h3>'+d[2].map(function(s){return '<span class="schip">'+s+'</span>'}).join('')+'</div>'}).join('');
+$('#skillSearch').addEventListener('input',function(e){
+ var q=e.target.value.trim().toLowerCase(),any=false;
+ $$('.skill',grid).forEach(function(card){
+  var show=!q;
+  $$('.schip',card).forEach(function(ch){var hit=q&&ch.textContent.toLowerCase().indexOf(q)>-1;ch.classList.toggle('hit',!!hit);if(hit)show=true});
+  if(q&&card.querySelector('h3').textContent.toLowerCase().indexOf(q)>-1)show=true;
+  card.style.display=show?'':'none';if(show)any=true;
+ });
+ $('#skillNone').style.display=any?'none':'block';
+});
+/* blueprints */
+var BP={
+nexus:{label:'NexusAI Systems — GPU inference platform',stages:[
+['🌐','Ingress','1.2B req/day','Multi-region entry into 14 EKS/GKE clusters, serving 1.2B requests/day at 99.995% uptime.',['Multi-region EKS/GKE fleets','Zero-downtime cluster upgrades'],'99.995% uptime'],
+['🕸️','Istio Mesh','mTLS everywhere','Istio service mesh with mTLS, network policies and multi-tenant isolation between workloads.',['Istio mTLS','Network policies','Multi-tenant isolation'],'Tenant-isolated by design'],
+['🎛️','KEDA Queue','queue-depth scaling','Queue-depth autoscaling: KEDA watches inference queue depth and scales workers on real demand, not CPU guesses.',['KEDA queue-depth autoscaling','Inference autoscaling'],'GPU memory 58% → 89%'],
+['⚡','Karpenter Pool','A100 / H100 nodes','Karpenter provisions 250+ NVIDIA A100/H100 GPU nodes with spot/on-demand capacity planning.',['250+ NVIDIA A100/H100 nodes','Spot/on-demand capacity planning','NVIDIA GPU Operator'],'$420K GPU spend cut / year'],
+['🧠','Ray Inference','LLMOps at scale','Ray on Kubernetes runs GPU-backed inference with LLMOps pipeline scaling.',['Ray on Kubernetes','LLMOps pipeline scaling'],'Inference p95 −38%']]},
+aether:{label:'Aether Health — HIPAA telemetry platform',stages:[
+['🏥','HIPAA Tenants','multi-tenant','HIPAA multi-tenant healthcare platform — isolation and secrets management as first-class constraints.',['HIPAA','Multi-tenant isolation','HashiCorp Vault'],'Compliance by architecture'],
+['📡','Telemetry Ingest','Kafka + Spark','Apache Kafka streaming and Apache Spark processing for healthcare telemetry workloads.',['Apache Kafka','Apache Spark'],'Streaming data platform'],
+['🗄️','PostgreSQL','multi-AZ sync','PostgreSQL multi-AZ with synchronous replication, automated failover and backup validation.',['Synchronous replication','Automated failover','Backup validation'],'Failover <30s · RPO ≈ 0'],
+['🚀','IaC Pipelines','3 days → 20 min','Automated infrastructure pipelines replaced manual environment builds.',['Terraform','Ansible','GitHub Actions / GitLab CI'],'Provisioning 3 days → under 20 minutes'],
+['🚨','SRE Practice','SLOs + chaos','Incident response, error budgets, postmortems and chaos engineering for a regulated platform.',['SLI/SLO','Error budgets','Chaos Engineering','PagerDuty'],'Reliability with receipts']]},
+vanguard:{label:'Vanguard Enterprise Solutions — enterprise systems',stages:[
+['🐧','Linux Systems','kernel tuning','Linux administration and kernel tuning for production enterprise systems.',['Linux administration','Kernel tuning'],'The foundation layer'],
+['🖥️','VMware ESXi','virtualization','VMware ESXi virtualization running enterprise workloads.',['VMware ESXi'],'Virtualized infrastructure'],
+['💾','SAN / NAS','storage','SAN/NAS storage systems supporting production infrastructure.',['SAN/NAS'],'Enterprise storage'],
+['🔌','TCP/IP Network','networking','TCP/IP networking across the enterprise estate.',['TCP/IP networking'],'Connected systems'],
+['🤖','Automation','Python · Go · Bash','Automation scripting in Python, Go and Bash — the roots of a platform career.',['Python','Go','Bash'],'12+ years, still automating']]}};
+var flow=$('#flow'),detail=$('#detail'),cur='nexus';
+function renderBP(key){
+ cur=key;var bp=BP[key];
+ flow.innerHTML=bp.stages.map(function(s,i){
+  return (i?'<span class="arrow" aria-hidden="true">→</span>':'')+'<button type="button" class="node'+(i===0?' on':'')+'" data-i="'+i+'" aria-label="'+s[1]+' details"><div class="ic">'+s[0]+'</div><h3>'+s[1]+'</h3><p>'+s[2]+'</p></button>';
+ }).join('');
+ $$('.node',flow).forEach(function(n){n.addEventListener('click',function(){
+  $$('.node',flow).forEach(function(x){x.classList.remove('on')});n.classList.add('on');showStage(+n.dataset.i);
+ })});
+ showStage(0);
+}
+function showStage(i){
+ var s=BP[cur].stages[i];
+ detail.innerHTML='<div class="kicker">'+BP[cur].label+'</div><h3>'+s[0]+' '+s[1]+'</h3><p>'+s[3]+'</p><ul>'+s[4].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><div class="metric">▸ '+s[5]+'</div>';
+}
+$$('.tab').forEach(function(t){t.addEventListener('click',function(){
+ $$('.tab').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-selected','false')});
+ t.classList.add('on');t.setAttribute('aria-selected','true');renderBP(t.dataset.bp);
+})});
+renderBP('nexus');
+/* experience filter */
+$$('.fbtn').forEach(function(b){b.addEventListener('click',function(){
+ $$('.fbtn').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+ var f=b.dataset.f;
+ $$('.role').forEach(function(r){r.style.display=(f==='all'||(' '+r.dataset.focus+' ').indexOf(' '+f+' ')>-1)?'':'none'});
+})});
+/* reveal + count-up */
+function countUp(el){
+ var end=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0),pre=el.dataset.prefix||'',suf=el.dataset.suffix||'';
+ if(reduced){el.textContent=pre+end.toFixed(dec)+suf;return}
+ var t0=null;
+ function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1400,1),e=1-Math.pow(1-p,3);
+  el.textContent=pre+(end*e).toFixed(dec)+suf;if(p<1)requestAnimationFrame(step)}
+ requestAnimationFrame(step);
+}
+var io=new IntersectionObserver(function(es){es.forEach(function(en){
+ if(en.isIntersecting){en.target.classList.add('in');
+  $$('.num',en.target).forEach(function(n){if(!n.dataset.done){n.dataset.done=1;countUp(n)}});
+  io.unobserve(en.target)}
+})},{threshold:.18});
+$$('.reveal,#stats').forEach(function(el){io.observe(el)});
+/* copy buttons */
+$$('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var v=b.dataset.copy;
+ function done(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy'},1600)}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(done,done);else done();
+})});
+/* contact form -> mailto */
+$('#contactForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ var n=$('#cf-name').value.trim(),em=$('#cf-email').value.trim(),sc=$('#cf-scope').value,m=$('#cf-msg').value.trim();
+ var subject=encodeURIComponent('['+sc+'] Portfolio inquiry from '+n);
+ var body=encodeURIComponent('Hi Mac,\n\n'+m+'\n\n— '+n+' ('+em+')\nScope: '+sc);
+ location.href='mailto:mac.yasir.dev@gmail.com?subject='+subject+'&body='+body;
+});
+/* subtle tilt, fine pointers only */
+if(matchMedia('(pointer:fine)').matches&&!reduced){
+ $$('.role,.skill').forEach(function(c){
+  c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   c.style.transform='perspective(900px) rotateY('+(x*3)+'deg) rotateX('+(-y*3)+'deg) translateY(-3px)'});
+  c.addEventListener('pointerleave',function(){c.style.transform=''});
+ });
+}
+/* terminal telemetry */
+var LINES=[
+'$ kubectl get nodes -l gpu=true --no-headers | wc -l',
+'<span class="cy">250+</span>  <span class="dim"># NVIDIA A100/H100 GPU nodes</span>',
+'$ kubectl top pods -n inference | head -3',
+'<span class="dim">ray-head</span>   gpu-mem <span class="cy">89%</span>  <span class="dim">(was 58%)</span>',
+'$ slo check --window 30d',
+'uptime <span class="cy">99.995%</span> · 1.2B req/day · MTTR <span class="am">14.7m</span> <span class="dim">(−65%)</span>',
+'$ karpenter status',
+'spot/on-demand mix optimal · saved <span class="cy">$420K/yr</span> ✓'];
+var term=$('#term');
+function typeTerm(){
+ if(reduced){term.innerHTML=LINES.join('\n');return}
+ var li=0;
+ function nextLine(){
+  if(li>=LINES.length){setTimeout(function(){term.innerHTML='';li=0;nextLine()},5200);return}
+  var line=LINES[li],plain=line.replace(/<[^>]+>/g,''),ci=0,div=document.createElement('div');
+  term.appendChild(div);
+  (function tick(){
+   ci+=2;div.textContent=plain.slice(0,ci);
+   if(ci<plain.length)setTimeout(tick,14);
+   else{div.innerHTML=line;li++;setTimeout(nextLine,340)}
+  })();
+ }
+ nextLine();
+}
+/* canvas pipeline — starts after first paint, pauses offscreen/hidden */
+function startCanvas(){
+ var cv=$('#pipe'),ctx=cv.getContext('2d');
+ var nodes=[{x:.09,y:.5,l:'Ingress',s:'1.2B/day',c:'#22d3ee'},{x:.30,y:.5,l:'Istio',s:'mTLS',c:'#818cf8'},{x:.51,y:.5,l:'KEDA',s:'queue depth',c:'#2dd4bf'},{x:.72,y:.5,l:'Karpenter',s:'GPU pool',c:'#fbbf24'},{x:.92,y:.5,l:'Ray',s:'inference',c:'#34d399'}];
+ var packets=[],t=0,running=true,raf=null,W=0,H=0;
+ function resize(){
+  var r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.75);
+  W=r.width;H=300;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+ }
+ resize();addEventListener('resize',resize);
+ for(var i=0;i<26;i++)packets.push({p:Math.random(),v:.0016+Math.random()*.0022,lane:(Math.random()-.5)*54});
+ function frame(){
+  if(!running){raf=null;return}
+  t+=.016;ctx.clearRect(0,0,W,H);
+  var dark=document.documentElement.dataset.theme==='dark';
+  var pts=nodes.map(function(n){return{x:n.x*W,y:n.y*H-26}});
+  /* links */
+  ctx.lineWidth=2;
+  for(var i=0;i<pts.length-1;i++){
+   var g=ctx.createLinearGradient(pts[i].x,0,pts[i+1].x,0);
+   g.addColorStop(0,nodes[i].c);g.addColorStop(1,nodes[i+1].c);
+   ctx.strokeStyle=g;ctx.globalAlpha=.55;ctx.beginPath();
+   ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[i+1].x,pts[i+1].y);ctx.stroke();ctx.globalAlpha=1;
+  }
+  /* packets */
+  packets.forEach(function(pk){
+   pk.p+=pk.v;if(pk.p>1){pk.p=0;pk.lane=(Math.random()-.5)*54}
+   var seg=Math.min(Math.floor(pk.p*(pts.length-1)),pts.length-2),f=pk.p*(pts.length-1)-seg;
+   var x=pts[seg].x+(pts[seg+1].x-pts[seg].x)*f;
+   var y=pts[seg].y+pk.lane*Math.sin(f*Math.PI)*.55;
+   ctx.fillStyle=nodes[seg+1].c;ctx.beginPath();ctx.arc(x,y,3,0,7);ctx.fill();
+  });
+  /* nodes */
+  nodes.forEach(function(n,i){
+   var p=pts[i],pulse=1+Math.sin(t*2.4+i*1.3)*.07;
+   ctx.fillStyle=n.c;ctx.globalAlpha=.16;ctx.beginPath();ctx.arc(p.x,p.y,30*pulse,0,7);ctx.fill();ctx.globalAlpha=1;
+   ctx.fillStyle=dark?'#0e1730':'#ffffff';ctx.strokeStyle=n.c;ctx.lineWidth=2;
+   ctx.beginPath();ctx.arc(p.x,p.y,21,0,7);ctx.fill();ctx.stroke();
+   ctx.fillStyle=n.c;ctx.beginPath();ctx.arc(p.x,p.y,6,0,7);ctx.fill();
+   ctx.fillStyle=dark?'#e8eefc':'#101a33';ctx.font='700 12px system-ui';ctx.textAlign='center';
+   ctx.fillText(n.l,p.x,p.y+42);
+   ctx.fillStyle=dark?'#9db0d6':'#4a5c84';ctx.font='11px ui-monospace,monospace';
+   ctx.fillText(n.s,p.x,p.y+58);
+  });
+  /* queue bars under KEDA + GPU gauge under Karpenter */
+  var qx=pts[2].x-34,qy=H-58;
+  for(var b=0;b<7;b++){
+   var h=8+Math.abs(Math.sin(t*1.7+b*.9))*26;
+   ctx.fillStyle='#2dd4bf';ctx.globalAlpha=.85;
+   ctx.fillRect(qx+b*10,qy+34-h,6,h);ctx.globalAlpha=1;
+  }
+  ctx.fillStyle=dark?'#9db0d6':'#4a5c84';ctx.font='10px ui-monospace,monospace';ctx.textAlign='center';
+  ctx.fillText('queue',pts[2].x,qy+48);
+  var gx=pts[3].x-38,gy=H-44;
+  ctx.fillStyle=dark?'#1e2c52':'#cfdbf5';ctx.fillRect(gx,gy,76,9);
+  var util=.89+Math.sin(t*1.3)*.03;
+  var gg=ctx.createLinearGradient(gx,0,gx+76,0);gg.addColorStop(0,'#fbbf24');gg.addColorStop(1,'#34d399');
+  ctx.fillStyle=gg;ctx.fillRect(gx,gy,76*util,9);
+  ctx.fillStyle=dark?'#9db0d6':'#4a5c84';ctx.fillText('GPU mem '+Math.round(util*100)+'%',pts[3].x,gy+24);
+  raf=requestAnimationFrame(frame);
+ }
+ function play(){if(!raf&&running)raf=requestAnimationFrame(frame)}
+ if(reduced){frame();running=false;return}
+ play();
+ new IntersectionObserver(function(es){running=es[0].isIntersecting&&!document.hidden;if(running)play()}).observe(cv);
+ document.addEventListener('visibilitychange',function(){running=!document.hidden;if(running)play()});
+}
+function boot(){typeTerm();startCanvas()}
+if('requestIdleCallback'in window)requestIdleCallback(boot,{timeout:900});
+else addEventListener('load',function(){setTimeout(boot,60)});
+})();
+</script>
+</body>
+</html>
